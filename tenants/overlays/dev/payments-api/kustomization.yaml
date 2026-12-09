@@ -5,3 +5,5 @@ namespace: payments-api-dev
 
 resources:
   - namespace.yaml
+  - rolebinding.yaml
+  - ../../../base
