@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: messaging-microchat-dev
+  labels:
+    app.kubernetes.io/name: microchat
+    app.kubernetes.io/part-of: fouads-platform
+    app.kubernetes.io/managed-by: kustomize
+    platform.fouads-platform.io/team: messaging
+    platform.fouads-platform.io/environment: dev
+    platform.fouads-platform.io/tenant: "true"
