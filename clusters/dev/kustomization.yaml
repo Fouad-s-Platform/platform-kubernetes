@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - ../../tenants/overlays/dev/messaging-microchat
   - ../../tenants/overlays/dev/payments-api
+  - ../../storage/storageclasses
