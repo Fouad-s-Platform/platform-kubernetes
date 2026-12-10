@@ -8,3 +8,4 @@ resources:
   - rolebinding.yaml
   - ../../../base
   - ../../../../profiles/small
+  - ../../../../policies/network
