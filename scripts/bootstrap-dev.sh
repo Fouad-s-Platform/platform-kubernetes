@@ -41,3 +41,22 @@ kubectl apply -k clusters/dev
 kubectl wait --for=condition=Programmed \
   gateway/platform-gateway \
   -n platform-ingress --timeout=120s
+
+# Install Metrics Server
+METRICS_SERVER_VERSION="3.14.0"
+
+helm repo add metrics-server \
+  https://kubernetes-sigs.github.io/metrics-server/ \
+  --force-update
+
+helm repo update metrics-server
+
+helm upgrade --install metrics-server \
+  metrics-server/metrics-server \
+  --version "$METRICS_SERVER_VERSION" \
+  --namespace kube-system \
+  --values components/metrics-server/values.yaml \
+  --wait --timeout 5m
+
+kubectl wait --for=condition=Available \
+  apiservice/v1beta1.metrics.k8s.io --timeout=120s
