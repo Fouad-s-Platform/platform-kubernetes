@@ -4,7 +4,7 @@ metadata:
   name: platform-gateway
   namespace: platform-ingress
   annotations:
-    networking.istio.io/service-type: ClusterIP
+    networking.istio.io/service-type: LoadBalancer
 spec:
   gatewayClassName: istio
   infrastructure:
