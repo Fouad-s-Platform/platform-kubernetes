@@ -31,6 +31,19 @@ helm upgrade --install istiod istio/istiod \
   --values components/istio/values.yaml \
   --wait --timeout 5m
 
+# Install Istio CNI for ambient traffic redirection
+helm upgrade --install istio-cni istio/cni \
+  --version "$ISTIO_VERSION" \
+  --namespace istio-system \
+  --set profile=ambient \
+  --wait --timeout 5m
+
+# Install the ambient data plane
+helm upgrade --install ztunnel istio/ztunnel \
+  --version "$ISTIO_VERSION" \
+  --namespace istio-system \
+  --wait --timeout 5m
+
 # Wait for GatewayClass reconciliation
 kubectl wait --for=condition=Accepted \
   gatewayclass/istio --timeout=120s
